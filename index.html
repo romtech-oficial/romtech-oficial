@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RomTech: root, custom ROMs, recoveries y kernels</title>
+<meta name="claude:search" content="Página de RomTech sobre root, custom ROMs, recoveries y kernels en Android. Muestra capas animadas de un teléfono que filtran una lista de descargas. Estilo tecnológico en neón.">
+<meta name="description" content="RomTech es un canal sobre root, custom ROMs, recoveries y kernels de Android.">
+<meta name="theme-color" content="#060b1d">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<script>
+/* LISTA DE DESCARGAS: ESTO ES LO ÚNICO QUE NECESITAS EDITAR.
+   tipo: Custom ROMs, Módulos, Recoveries o Kernels.
+   enlace: dirección completa; si queda "" se muestra "Pronto". */
+var ARCHIVOS = [
+  {nombre:"Primera custom ROM", tipo:"Custom ROMs", descripcion:"Un sistema completo para reemplazar el que trae tu teléfono de fábrica.", compatibilidad:"Por confirmar", enlace:""},
+  {nombre:"Primer módulo", tipo:"Módulos", descripcion:"Agrega funciones a un teléfono con root sin cambiar de ROM.", compatibilidad:"Magisk, KernelSU o APatch", enlace:""},
+  {nombre:"Primer recovery", tipo:"Recoveries", descripcion:"El menú de arranque desde el que instalas archivos y haces respaldos.", compatibilidad:"Por confirmar", enlace:""},
+  {nombre:"Primer kernel", tipo:"Kernels", descripcion:"Ajusta el rendimiento, la batería y la temperatura del teléfono.", compatibilidad:"Por confirmar", enlace:""}
+];
+</script>
+<style>
+:root{color-scheme:dark;--bg:#060b1d;--line:#1f2b55;--text:#eef3ff;--soft:#a9b5d6;--cyan:#3fe0ff;--violet:#a678ff;--display:'Chakra Petch',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);line-height:1.15}
+ul{list-style:none}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:20px;padding-right:20px}
+.portada{display:grid;gap:44px;padding-top:44px;padding-bottom:56px}
+h1{font-size:clamp(3.6rem,20.5vw,8.25rem);line-height:.95;letter-spacing:-.03em}
+h1 span{color:var(--cyan)}
+.frase{margin-top:18px;max-width:30ch;font-size:clamp(1.15rem,4.6vw,1.45rem);color:var(--soft)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:8px;background:var(--cyan);color:var(--bg);font-weight:600;text-decoration:none}
+.portada .boton{margin-top:28px}
+.capas{--w:168px;--paso:80px;position:relative;padding-bottom:calc(var(--w)*.64 - var(--paso))}
+.capas li{position:relative;z-index:calc(4 - var(--i));height:var(--paso)}
+.capa{--c:var(--cyan);display:block;height:100%;text-decoration:none;padding:calc(var(--w)*.225 - .85rem) 0 0 calc(var(--w) + 26px);position:relative}
+li:nth-child(even) .capa{--c:var(--violet)}
+.capa svg{position:absolute;left:0;top:0;width:var(--w);height:auto;overflow:visible;color:var(--c);transition:transform .25s}
+.placa{fill:#0b1434e6;stroke:var(--c);stroke-width:2;filter:drop-shadow(0 0 5px var(--c))}
+.canto{fill:#070d24;stroke:var(--c);stroke-opacity:.5}
+.dibujo{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.capa b{display:block;font:700 1.12rem/1.7rem var(--display)}
+.capa small{display:block;font-size:.875rem;line-height:1.35;color:var(--soft)}
+.capa:hover svg,.capa:focus-visible svg,.capa:active svg{transform:translateY(-7px)}
+.descargas{border-top:1px solid var(--line);background:#081027;padding:52px 0 64px}
+h2{font-size:clamp(1.9rem,7vw,2.75rem)}
+.aviso{margin-top:22px;padding:16px 18px;border:1px solid #a678ff80;border-radius:10px;background:#1a1440;color:#cdc6ee}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.filtros button{min-height:44px;padding:8px 16px;border:1px solid #35447c;border-radius:8px;background:none;color:var(--text);font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer}
+.filtros button[aria-pressed=true]{background:#0d3a55;border-color:var(--cyan)}
+.lista{margin-top:22px;border-top:1px solid var(--line)}
+.archivo{display:grid;gap:14px;padding:24px 0;border-bottom:1px solid var(--line)}
+.tipo{font-size:.9rem;font-weight:600;color:var(--violet)}
+.desc,dt{color:var(--soft)}dd{font-weight:600}
+.pronto{display:inline-flex;justify-content:center;padding:10px 22px;border:1px dashed #4a5a96;border-radius:8px;color:var(--soft)}
+.vacio{padding:36px 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-top:26px;padding-bottom:26px;color:var(--soft)}
+@media(max-width:379px){.capas{--w:132px;--paso:76px}.capa{padding-left:calc(var(--w) + 20px)}}
+@media(min-width:480px){.capas{--w:200px;--paso:92px}}
+@media(min-width:760px){.archivo{grid-template-columns:minmax(0,1fr) 210px 136px;gap:32px;align-items:center}}
+@media(min-width:960px){.portada{grid-template-columns:minmax(0,1fr) 440px;align-items:center}.capas{--w:236px;--paso:106px}}
+@media(prefers-reduced-motion:no-preference){
+.capas li{animation:separar .9s cubic-bezier(.2,.8,.2,1) .15s backwards}
+.capa b,.capa small{animation:aparecer .4s ease-out .75s backwards}
+@keyframes separar{from{transform:translateY(calc((1.5 - var(--i))*var(--paso)*.8))}}
+@keyframes aparecer{from{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap portada">
+<div>
+<h1>Rom<span>Tech</span></h1>
+<p class="frase">El canal para modificar tu Android: root, custom ROMs, recoveries y kernels.</p>
+<a class="boton" href="#descargas">Ver descargas</a>
+</div>
+<nav aria-label="Descargas por parte del teléfono"><ul class="capas"></ul></nav>
+</header>
+<main class="descargas" id="descargas"><div class="wrap">
+<h2>Descargas</h2>
+<div class="aviso" role="note"><strong>Respalda tus datos antes de instalar.</strong> Una instalación puede borrar todo o impedir que el teléfono arranque. Confirma que el archivo sea para tu modelo exacto.</div>
+<div class="filtros" id="filtros" role="group" aria-label="Filtrar descargas"></div>
+<ul class="lista" id="lista"></ul>
+<p class="vacio" id="vacio" hidden></p>
+</div></main>
+<footer><div class="wrap">RomTech. Cada quien es responsable de lo que instala en su teléfono.</div></footer>
+<script>
+(function(){
+var CAPAS=[
+["Módulos","Funciones extra con root","M20 34h22v22H20zM20 72h22v22H20zM50 72h22v22H50zM61 36v18M52 45h18"],
+["Custom ROMs","El sistema completo","M18 22h54v34H18zM18 74h12v12H18zM39 74h12v12H39zM60 74h12v12H60zM18 98h12v12H18zM39 98h12v12H39zM60 98h12v12H60zM32 132h26"],
+["Recoveries","Para instalar y respaldar","M23 75a22 22 0 1 0 7-16M30 44v15h15M20 116h50M20 128h32"],
+["Kernels","El control del hardware","M25 55h40v40H25zM37 67h16v16H37zM33 55V41M45 55V41M57 55V41M33 95v14M45 95v14M57 95v14M25 63H13M25 75H13M25 87H13M65 63h12M65 75h12M65 87h12"]];
+var G='<g transform="matrix(.866 .5 -.866 .5 132 ';
+document.querySelector(".capas").innerHTML=CAPAS.map(function(c,i){
+return '<li style="--i:'+i+'"><a class="capa" href="#descargas" data-tipo="'+c[0]+'"><svg viewBox="0 0 212 134" aria-hidden="true">'+G+'10)"><rect class="canto" width="90" height="150" rx="14"/></g>'+G+'2)"><rect class="placa" width="90" height="150" rx="14"/><path class="dibujo" d="'+c[2]+'"/></g></svg><b>'+c[0]+'</b><small>'+c[1]+'</small></a></li>';
+}).join("");
+var filtros=document.getElementById("filtros"),lista=document.getElementById("lista"),vacio=document.getElementById("vacio");
+if(!Array.isArray(window.ARCHIVOS)){vacio.hidden=false;vacio.textContent="Las descargas no están disponibles en este momento.";return;}
+function crear(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
+function fila(a){
+var li=crear("li","archivo"),info=crear("div"),datos=crear("dl"),b;
+info.append(crear("h3","",a.nombre),crear("p","tipo",a.tipo),crear("p","desc",a.descripcion));
+datos.append(crear("dt","","Compatibilidad"),crear("dd","",a.compatibilidad||"Por confirmar"));
+if(a.enlace){b=crear("a","boton","Descargar");b.href=a.enlace;b.target="_blank";b.rel="noopener";}
+else b=crear("span","pronto","Pronto");
+li.append(info,datos,b);return li;
+}
+function mostrar(t){
+var v=ARCHIVOS.filter(function(a){return t==="Todo"||a.tipo===t;});
+lista.replaceChildren.apply(lista,v.map(fila));
+vacio.hidden=!!v.length;vacio.textContent="Todavía no hay archivos.";
+Array.from(filtros.children).forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===t));});
+}
+["Todo","Custom ROMs","Módulos","Recoveries","Kernels"].forEach(function(t){var b=crear("button","",t);b.type="button";b.onclick=function(){mostrar(t);};filtros.append(b);});
+document.querySelectorAll("[data-tipo]").forEach(function(a){a.addEventListener("click",function(){mostrar(a.dataset.tipo);});});
+mostrar("Todo");
+})();
+</script>
+</body>
+</html>
