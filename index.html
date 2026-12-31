@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RomTech: root, custom ROMs, recoveries y kernels</title>
-<meta name="claude:search" content="Página de RomTech sobre root, custom ROMs, recoveries y kernels en Android. Muestra capas animadas de un teléfono que filtran una lista de descargas. Estilo tecnológico en neón.">
-<meta name="description" content="RomTech es un canal sobre root, custom ROMs, recoveries y kernels de Android.">
+<title>RomTech: root, custom ROMs, recoverys y kernels</title>
+<meta name="claude:search" content="Página de RomTech sobre root, custom ROMs, recoverys y kernels en Android. Muestra capas animadas de un teléfono que filtran una lista de descargas. Estilo tecnológico en neón.">
+<meta name="description" content="RomTech es un canal sobre root, custom ROMs, recoverys y kernels de Android.">
 <meta name="theme-color" content="#060b1d">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <script>
 /* LISTA DE DESCARGAS: ESTO ES LO ÚNICO QUE NECESITAS EDITAR.
-   tipo: Custom ROMs, Módulos, Recoveries o Kernels.
+   tipo: Custom ROMs, Módulos, Recoverys o Kernels.
    enlace: dirección completa; si queda "" se muestra "Pronto". */
 var ARCHIVOS = [
   {nombre:"Primera custom ROM", tipo:"Custom ROMs", descripcion:"Un sistema completo para reemplazar el que trae tu teléfono de fábrica.", compatibilidad:"Por confirmar", enlace:""},
   {nombre:"Primer módulo", tipo:"Módulos", descripcion:"Agrega funciones a un teléfono con root sin cambiar de ROM.", compatibilidad:"Magisk, KernelSU o APatch", enlace:""},
-  {nombre:"Primer recovery", tipo:"Recoveries", descripcion:"El menú de arranque desde el que instalas archivos y haces respaldos.", compatibilidad:"Por confirmar", enlace:""},
+  {nombre:"Primer recovery", tipo:"Recoverys", descripcion:"El menú de arranque desde el que instalas archivos y haces respaldos.", compatibilidad:"Por confirmar", enlace:""},
   {nombre:"Primer kernel", tipo:"Kernels", descripcion:"Ajusta el rendimiento, la batería y la temperatura del teléfono.", compatibilidad:"Por confirmar", enlace:""}
 ];
 </script>
@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--line);padding-top:26px;padding-bottom:26px;col
 <header class="wrap portada">
 <div>
 <h1>Rom<span>Tech</span></h1>
-<p class="frase">El canal para modificar tu Android: root, custom ROMs, recoveries y kernels.</p>
+<p class="frase">El canal para modificar tu Android: root, custom ROMs, recoverys y kernels.</p>
 <a class="boton" href="#descargas">Ver descargas</a>
 </div>
 <nav aria-label="Descargas por parte del teléfono"><ul class="capas"></ul></nav>
@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);padding-top:26px;padding-bottom:26px;col
 var CAPAS=[
 ["Módulos","Funciones extra con root","M20 34h22v22H20zM20 72h22v22H20zM50 72h22v22H50zM61 36v18M52 45h18"],
 ["Custom ROMs","El sistema completo","M18 22h54v34H18zM18 74h12v12H18zM39 74h12v12H39zM60 74h12v12H60zM18 98h12v12H18zM39 98h12v12H39zM60 98h12v12H60zM32 132h26"],
-["Recoveries","Para instalar y respaldar","M23 75a22 22 0 1 0 7-16M30 44v15h15M20 116h50M20 128h32"],
+["Recoverys","Para instalar y respaldar","M23 75a22 22 0 1 0 7-16M30 44v15h15M20 116h50M20 128h32"],
 ["Kernels","El control del hardware","M25 55h40v40H25zM37 67h16v16H37zM33 55V41M45 55V41M57 55V41M33 95v14M45 95v14M57 95v14M25 63H13M25 75H13M25 87H13M65 63h12M65 75h12M65 87h12"]];
 var G='<g transform="matrix(.866 .5 -.866 .5 132 ';
 document.querySelector(".capas").innerHTML=CAPAS.map(function(c,i){
@@ -117,7 +117,7 @@ lista.replaceChildren.apply(lista,v.map(fila));
 vacio.hidden=!!v.length;vacio.textContent="Todavía no hay archivos.";
 Array.from(filtros.children).forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===t));});
 }
-["Todo","Custom ROMs","Módulos","Recoveries","Kernels"].forEach(function(t){var b=crear("button","",t);b.type="button";b.onclick=function(){mostrar(t);};filtros.append(b);});
+["Todo","Custom ROMs","Módulos","Recoverys","Kernels"].forEach(function(t){var b=crear("button","",t);b.type="button";b.onclick=function(){mostrar(t);};filtros.append(b);});
 document.querySelectorAll("[data-tipo]").forEach(function(a){a.addEventListener("click",function(){mostrar(a.dataset.tipo);});});
 mostrar("Todo");
 })();
